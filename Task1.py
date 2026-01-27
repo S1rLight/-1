@@ -1,17 +1,13 @@
-import csv
+import pandas as pd
 
-with open('train.csv', encoding='utf-8') as file:
-    data = csv.DictReader(file)
-    filter_data = [row for row in data if row['Survived'] and row['Age']]
+df = pd.read_csv(
+    'train.csv',
+    encoding='utf-8',
+    on_bad_lines='skip',
+    engine='python'
+)
 
-ages_of_survivors = [
-    float(row['Age'])
-    for row in filter_data
-    if int(row['Survived'])
-]
+survivors = df[df['Survived'] == 1].dropna(subset=['Age'])
 
-average_age = sum(ages_of_survivors) / len(ages_of_survivors)
-print(round(average_age, 2))
-
-
-
+average_age = round(survivors['Age'].mean(), 2)
+print(average_age)
